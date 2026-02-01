@@ -68,8 +68,10 @@ public class TransformativeAudioSourceManager extends YoutubeAudioSourceManager
         try
         {
             String url = ar.identifier.replaceAll(regex, replacement);
-            Document doc = Jsoup.connect(url).get();
+            Document doc = Jsoup.connect(url).userAgent("curl/8.13.0").get();
+            log.debug(doc.toString());
             String value = doc.selectFirst(selector).ownText();
+            log.debug(String.format("Resolved '%s' to '%s'", ar.identifier, value));
             String formattedValue = String.format(format, value);
             return super.loadItem(apm, new AudioReference(formattedValue, null));
         }

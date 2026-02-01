@@ -20,6 +20,8 @@ import net.dv8tion.jda.api.JDA;
 import net.dv8tion.jda.api.Permission;
 import net.dv8tion.jda.api.exceptions.ErrorResponseException;
 import net.dv8tion.jda.api.requests.GatewayIntent;
+import org.jsoup.Connection;
+import org.jsoup.Jsoup;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -33,6 +35,8 @@ import com.jagrosh.jmusicbot.settings.SettingsManager;
 import com.jagrosh.jmusicbot.utils.ConsoleUtil;
 import com.jagrosh.jmusicbot.utils.InstanceLock;
 import com.jagrosh.jmusicbot.utils.OtherUtil;
+
+import java.io.IOException;
 
 /**
  *
@@ -67,6 +71,19 @@ public class JMusicBot
      */
     public static void main(String[] args)
     {
+        try {
+            // Make a GET request to the URL
+            Connection.Response response = Jsoup.connect("https://httpbin.org/headers")
+                    .ignoreContentType(true)
+                    .execute();
+
+            String jsonResponse = response.body();
+
+            // Print the response
+            System.out.println(jsonResponse);
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
         if(args.length > 0) {
             if (args[0].equalsIgnoreCase("generate-config")) {
                 BotConfig.writeDefaultConfig();
