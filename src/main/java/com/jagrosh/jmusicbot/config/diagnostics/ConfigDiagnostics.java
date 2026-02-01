@@ -30,6 +30,7 @@ import com.typesafe.config.ConfigValue;
 public class ConfigDiagnostics {
     private static final String META_CONFIG_VERSION_KEY = "meta.configVersion";
     private static final String LYRICS_PREFIX = "lyrics.";
+    private static final String PLAYBACK_TRANSFORMS_PREFIX = "playback.transforms.";
     
     /**
      * Analyzes a user configuration against defaults and returns a diagnostic report.
@@ -197,7 +198,9 @@ public class ConfigDiagnostics {
      * Determines if a config path should be skipped during traversal.
      */
     private static boolean shouldSkipPath(String fullPath) {
-        return META_CONFIG_VERSION_KEY.equals(fullPath) || fullPath.startsWith(LYRICS_PREFIX);
+        return META_CONFIG_VERSION_KEY.equals(fullPath)
+                || fullPath.startsWith(LYRICS_PREFIX)
+                || fullPath.startsWith(PLAYBACK_TRANSFORMS_PREFIX);
     }
     
     /**
