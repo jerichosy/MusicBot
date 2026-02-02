@@ -45,6 +45,7 @@ public class EvalCmd extends OwnerCommand
     @Override
     protected void execute(CommandEvent event) 
     {
+        System.out.println(engine);
         ScriptEngine se = new ScriptEngineManager().getEngineByName(engine);
         if(se == null)
         {
